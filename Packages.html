@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+
+    <title>Action Sidebar</title>
+    <style>
+        /* Navbar */
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            background-color: #f56e00;
+            padding: 20px;
+            width: 250px;
+        }
+
+        .tour-packages {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 20px;
+            padding: 20px;
+        }
+
+
+
+
+
+        .price {
+            font-weight: bold;
+            color: #009688;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            background-color: #662d2d;
+            color: #fff;
+            width: 100px;
+            height: calc(100vh - 70px);
+            /* Adjusted height to fit the remaining viewport height after subtracting the height of the navigation bar */
+            padding: 20px;
+            /* Padding inside the sidebar */
+            width: 250px;
+            /* Width of the sidebar */
+            position: fixed;
+            /* Set position to fixed */
+            top: 70px;
+            /* Adjusted position to start below the navigation bar */
+            left: 0;
+            overflow-y: auto;
+        }
+
+
+
+
+        .sidebar h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Filter styles */
+        .filter-container {
+            margin-bottom: 20px;
+        }
+
+        .filter-container input[type="text"],
+        .filter-container input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #e6e1e1;
+            color: #000;
+        }
+
+        .filter-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #fffcfc;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        .filter-container input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ffffff;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Active filter styles */
+        .active {
+            background-color: #007bff;
+            font-weight: bold;
+        }
+
+        /* Tour package styles */
+        .tour-packages {
+            /* Take up remaining space */
+            flex: 1;
+            /* Display as grid with 3 columns */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            /* Add gap between grid items */
+            grid-gap: 20px;
+            /* Same width as sidebar */
+            width: 250px;
+            /* Same height as sidebar */
+            height: calc(100vh - 70px);
+            /* Adjusted height to fit the remaining viewport height after subtracting the height of the navigation bar */
+            padding: 20px;
+            /* Position the container */
+            position: absolute;
+            /* Adjusted position to start below the navigation bar */
+            top: 70px;
+            left: 250px;
+            /* Add margin to separate from the sidebar */
+            margin-left: 20px;
+        }
+
+
+
+
+        .tour-package p {
+            margin-bottom: 10px;
+        }
+
+        .tour-package h3 {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* Adjustments for the tour package price */
+        .tour-package .price {
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        /* Adjustments for the tour package image */
+        .tour-package img {
+            width: 100%;
+            /* Make the image fill the container horizontally */
+            height: 60%;
+            /* Adjust the height of the image relative to the container */
+            object-fit: cover;
+            /* Ensure the image covers the container */
+            border-radius: 5px;
+        }
+
+        .tour-package {
+            width: 350px;
+            /* Set a fixed width */
+            height: 300px;
+            /* Set a fixed height */
+            margin: 10px;
+            padding: 10px;
+            /* Center the container horizontally and vertically */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            /* Add a border and rounded corners */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            /* Allow containers to appear in a row */
+            display: inline-block;
+            /* Responsive design */
+            /* Make the container responsive */
+            /* Make the container responsive */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: inline-block;
+            /* Allow containers to appear in a row */
+        }
+
+        /* styles.css */
+
+        /* Navigation bar */
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #f56e00;
+            /* Light background color */
+            padding: 20px;
+            /* Padding inside the sidebar */
+            width: 250px;
+            /* Width of the sidebar */
+        }
+
+        .filter-container {
+            margin-bottom: 15px;
+            /* Margin between each filter */
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            /* Full width input and select */
+            padding: 8px;
+            /* Padding inside input and select */
+            margin-bottom: 10px;
+            /* Margin at the bottom of input and select */
+        }
+
+        #filterBtn {
+            width: 100%;
+            /* Full width button */
+            padding: 10px;
+            /* Padding inside button */
+            background-color: #104af8;
+            /* Blue background color */
+            color: #fff;
+            /* White text color */
+            border: none;
+            /* No border */
+            cursor: pointer;
+            /* Pointer cursor on hover */
+        }
+
+        #filterBtn:hover {
+            background-color: #0056b3;
+            /* Darker blue color on hover */
+        }
+
+        .project-wrap {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 350px;
+            /* Set the width */
+            height: 350px;
+            /* Set the height */
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+
+        .project-wrap:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-wrap .img {
+            display: block;
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            height: 200px;
+            /* Adjust height as needed */
+            position: relative;
+        }
+
+        .project-wrap .img::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .project-wrap .price {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #fff;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .project-wrap .text {
+            padding: 20px;
+        }
+
+        .project-wrap .days {
+            display: block;
+            font-size: 14px;
+            color: #999;
+        }
+
+        .project-wrap h3 a {
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .project-wrap h3 a:hover {
+            color: #ff6a00;
+        }
+
+        .project-wrap .location {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .project-wrap ul {
+            padding: 0;
+            margin: 10px 0 0 0;
+            list-style: none;
+        }
+
+        .project-wrap ul li {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 16px;
+            color: #999;
+        }
+
+        .project-wrap ul li:last-child {
+            margin-right: 0;
+        }
+
+        .project-wrap .flaticon {
+            margin-right: 5px;
+        }
+
+        #clearFiltersBtn {
+            width: 100%;
+            /* Full width button */
+            padding: 10px;
+            /* Padding inside button */
+            margin-top: 10px;
+            border-radius: 5px;
+            background-color: #104af8;
+            /* Blue background color */
+            color: #fff;
+            /* White text color */
+            border: none;
+            /* No border */
+            cursor: pointer;
+        }
+
+        #clearFiltersBtn:hover {
+            background-color: #104af8;
+            /* Darker red on hover */
+        }
+
+        .title-bar {
+            display: flex;
+            /* Use flexbox */
+            justify-content: center;
+            /* Center the content horizontally */
+            align-items: center;
+            /* Center the content vertically */
+            background-color: #020202;
+            /* Background color */
+            color: #fff;
+            /* Text color */
+            width: 100%;
+            height: 70px;
+            padding: 10px;
+            /* Padding */
+            margin-bottom: 20px;
+            /* Margin bottom to separate from sidebar and packages */
+            font-size: 20px;
+            /* Font size */
+        }
+
+        .title-bar h2 {
+            margin: 0;
+            /* Remove margin */
+        }
+
+
+        /* Navigation bar styles */
+        /* Navigation bar styles */
+    </style>
+</head>
+
+<body>
+
+
+    <div class="title-bar">
+        <h2>Tour Packages</h2>
+    </div>
+    <div class="sidebar">
+        <h2>Filters</h2>
+
+        <div class="filter-container">
+            <input type="text" id="search" placeholder="Search here">
+        </div>
+
+        <div class="filter-container">
+            <input type="number" id="minPrice" placeholder="Min Price">
+            <input type="number" id="maxPrice" placeholder="Max Price">
+        </div>
+
+        <div class="filter-container">
+            <select id="category">
+                <option value="" selected disabled>Filter by category</option>
+                <option value="adventure">Adventure</option>
+                <option value="nature">Nature</option>
+                <option value="city">City</option>
+                <option value="beach">Beach</option>
+            </select>
+        </div>
+
+        <div class="filter-container">
+            <input type="submit" id="filterBtn" value="Apply Filters" onclick="applyFilters()">
+            <button id="clearFiltersBtn">Clear Filters</button>
+
+        </div>
+    </div>
+
+    <div class="tour-packages" id="tourPackages">
+        <!-- Tour packages will be dynamically added here -->
+    </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Tour package data
+
+            var tourPackages = [
+                { name: "Bali", type: "adventure", price: 50000, image: "https://static.thehoneycombers.com/wp-content/uploads/sites/4/2019/05/KelingKing-Beach-Nusa-Penida-Bali-Indonesia.jpg", link: "Bali.html" },
+                { name: "Hạ Long Bay, Vietnam", type: "beach", price: 100000, image: "https://img.veenaworld.com/wp-content/uploads/2023/03/Visiting-Vietnam-Here-are-10-Things-to-Do-to-Have-a-Blast-on-your-Trip.jpg", link: "veitnam.html" },
+                { name: "Tokyo, Japan", type: "city", price: 85000, image: "https://media.cntraveler.com/photos/63482b255e7943ad4006df0b/16:9/w_2560%2Cc_limit/tokyoGettyImages-1031467664.jpeg", link: "tokyo.html" },
+                { name: "Madrid, Spain", type: "city", price: 95000, image: "https://static.toiimg.com/thumb/109159386/spain.jpg?width=1200&height=900", link: "spain.html" },
+                { name: "Paris, France", type: "city", price: 110000, image: "https://res.cloudinary.com/dtljonz0f/image/upload/c_fill,w_3840,g_auto/f_auto/q_auto:eco/Paris-hp-banner_kzqphg?_a=BAVAEyBy0", link: "paris.html" },
+                { name: "Leh Ladakh, India", type: "nature", price: 20000, image: "https://static.toiimg.com/photo/64764925.cms", link: "leh.html" },
+                { name: "Iceland", type: "nature", price: 130000, image: "https://a.cdn-hotels.com/gdcs/production67/d1685/7c7a65d5-9792-4168-9464-a64870154c9e.jpg?impolicy=fcrop&w=800&h=533&q=medium", link: "iceland.html" },
+                { name: "Maldives", type: "beach", price: 115000, image: "https://media.istockphoto.com/id/1360554439/photo/maldives-tropical-island.jpg?s=612x612&w=0&k=20&c=1UUnuM-RyTYVkt1_YIMIzNe3JXdEeUTWngiEswms6MQ=", link: "maldives.html" },
+                { name: "Sydney, Australia", type: "city", price: 105000, image: "https://cdn.britannica.com/71/188471-050-CF188A6B/Sydney-Opera-House-Port-Jackson.jpg", link: "aus.html" }
+                // Add more tour package data here...
+            ];
+
+
+
+            // Add more tour package data here...
+
+
+            // Function to display tour packages
+            function displayTourPackages(packages) {
+                var container = document.getElementById("tourPackages");
+                container.innerHTML = "";
+
+                packages.forEach(function (package) {
+                    var tourDiv = document.createElement("div");
+                    tourDiv.className = "col-md-4 ftco-animate";
+                    tourDiv.innerHTML = `
+            <div class="project-wrap">
+                    <a href="${package.link}" class="img" style="background-image: url(${package.image});">
+                        <span class="price">₹${package.price}/person</span>
+                    </a>
+                    <div class="text p-4">
+                        <span class="days">5 Days Tour</span>
+                        <h3><a href="${package.link}">${package.name}</a></h3>
+                        <p class="location"><span class="fa fa-map-marker"></span> ${package.name}</p>
+                        <ul>
+                            <li><span class="flaticon-shower"></span>3</li>
+                            <li><span class="flaticon-king-size"></span>4</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+
+                    container.appendChild(tourDiv);
+                });
+            }
+
+            // Initial display of tour packages
+            displayTourPackages(tourPackages);
+
+            // Function to apply filters
+            function applyFilters() {
+                var search = document.getElementById("search").value.toLowerCase();
+                var minPrice = parseFloat(document.getElementById("minPrice").value) || 0;
+                var maxPrice = parseFloat(document.getElementById("maxPrice").value) || Infinity;
+                var category = document.getElementById("category").value;
+
+                var filteredPackages = tourPackages.filter(function (package) {
+                    return package.name.toLowerCase().includes(search)
+                        && package.price >= minPrice
+                        && package.price <= maxPrice
+                        && (category === "" || package.type === category);
+                });
+
+                // Sort by price
+                filteredPackages.sort(function (a, b) {
+                    return a.price - b.price;
+                });
+
+                displayTourPackages(filteredPackages);
+            }
+
+            // Apply filters and sorting when the filter button is clicked
+            document.getElementById("filterBtn").addEventListener("click", applyFilters);
+        });
+        document.getElementById("clearFiltersBtn").addEventListener("click", function () {
+            document.getElementById("search").value = "";
+            document.getElementById("minPrice").value = "";
+            document.getElementById("maxPrice").value = "";
+            document.getElementById("category").selectedIndex = 0;
+            applyFilters(); // Reapply filters to update the displayed packages
+            displayTourPackages(tourPackages); // Display all packages after clearing filters
+        });
+
+
+    </script>
+
+</body>
+
+</html>

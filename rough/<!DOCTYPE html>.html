@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tour Plan</title>
+<style>
+  /* CSS for hiding tab panes */
+  .tab-pane {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HTML for the tab and tour plan content -->
+<div class="tabs">
+  <button id="plan-tab" onclick="showTourPlan()">Tour Plan</button>
+</div>
+
+<div class="tab-content">
+  <div class="tab-pane fade" id="plan" role="tabpanel" aria-labelledby="plan-tab">
+    <div class="tour-plan-block">
+      <div class="tour-plan-block__header">
+        <h3 class="title mb-3"><span>Day 1</span> Departure</h3>
+      </div>
+      <div class="tour-plan-block__content">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, dolores quo ea vel modi voluptatum eveniet fuga, amet iste dolorem ex sint nemo beatae, laboriosam temporibus tenetur! Dolores, quos dicta aperiam quam sequi libero consequuntur voluptates veniam perspiciatis magni autem aliquam, illum tenetur.
+        </p>
+      </div>
+    </div>
+    <!-- tour-plan-block end -->
+    <div class="tour-plan-block">
+      <div class="tour-plan-block__header">
+        <h3 class="title mb-3"><span>Day 2</span> Departure</h3>
+      </div>
+      <div class="tour-plan-block__content">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, dolores quo ea vel modi voluptatum eveniet fuga, amet iste dolorem ex sint nemo beatae, laboriosam temporibus tenetur! Dolores, quos dicta aperiam quam sequi libero consequuntur voluptates veniam perspiciatis magni autem aliquam, illum tenetur.
+        </p>
+      </div>
+    </div>
+    <!-- tour-plan-block end -->
+    <div class="tour-plan-block">
+      <div class="tour-plan-block__header">
+        <h3 class="title mb-3"><span>Day 3</span> Departure</h3>
+      </div>
+      <div class="tour-plan-block__content">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, dolores quo ea vel modi voluptatum eveniet fuga, amet iste dolorem ex sint nemo beatae, laboriosam temporibus tenetur! Dolores, quos dicta aperiam quam sequi libero consequuntur voluptates veniam perspiciatis magni autem aliquam, illum tenetur.
+        </p>
+      </div>
+    </div>
+    <!-- tour-plan-block end -->
+  </div>
+</div>
+
+<script>
+  function showTourPlan() {
+    var planTab = document.getElementById("plan-tab");
+    var planPane = document.getElementById("plan");
+
+    // Toggle the 'show' class to display or hide the tab pane
+    planPane.style.display = planPane.style.display === "none" ? "block" : "none";
+  }
+</script>
+
+</body>
+</html>

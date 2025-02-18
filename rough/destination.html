@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>TravelTogether</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+    
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/jquery.timepicker.css">
+
+    
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      .sidebar {
+		float: left;
+		width: 30%;
+		padding: 20px;
+		box-sizing: border-box;
+	}
+
+	
+
+
+	.tour-package h3 {
+		margin: 0;
+	}
+  .tour-package p {
+		margin: 5px 0;
+	}
+
+	.price {
+		font-weight: bold;
+		color: #009688;
+	}
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+  .sidebar {
+		background-color: #333;
+		color: #fff;
+		width: 250px;
+		height: 100vh;
+		padding: 20px;
+	}
+
+	.sidebar h2 {
+		margin-bottom: 20px;
+		font-size: 24px;
+	}
+
+	/* Filter styles */
+	.filter-container {
+		margin-bottom: 20px;
+	}
+
+	.filter-container input[type="text"],
+	.filter-container input[type="number"] {
+		width: 100%;
+		padding: 10px;
+		margin-bottom: 10px;
+		border: none;
+		border-radius: 5px;
+		background-color: #444;
+		color: #fff;
+	}
+  .filter-container select {
+		width: 100%;
+		padding: 10px;
+		margin-bottom: 10px;
+		border: none;
+		border-radius: 5px;
+		background-color: #444;
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.filter-container input[type="submit"] {
+		width: 100%;
+		padding: 10px;
+		border: none;
+		border-radius: 5px;
+		background-color: #007bff;
+		color: #fff;
+		cursor: pointer;
+	}
+
+	/* Active filter styles */
+	.active {
+		background-color: #007bff;
+		font-weight: bold;
+	}
+
+	/* Tour package styles */
+	.tour-packages {
+display: grid; /* Use CSS Grid */
+grid-template-columns: repeat(3, 1fr); /* Create 3 equal-width columns */
+grid-gap: 20px; /* Add gap between grid items */
+}
+
+	
+
+	
+
+	.tour-package p {
+		margin-bottom: 10px;
+	}
+
+	.tour-package h3 {
+font-size: 18px;
+margin-top: 10px;
+}
+
+/* Adjustments for the tour package price */
+.tour-package .price {
+font-size: 16px;
+margin-top: 5px;
+}
+
+/* Adjustments for the tour package image */
+.tour-package img {
+width: 100%; /* Make the image fill the container horizontally */
+height: 60%; /* Adjust the height of the image relative to the container */
+object-fit: cover; /* Ensure the image covers the container */
+border-radius: 5px;
+}
+	.tour-package {
+width: 350px; /* Set a fixed width */
+height: 300px; /* Set a fixed height */
+margin: 10px;
+padding: 10px;
+border: 1px solid #ccc;
+border-radius: 5px;
+display: inline-block; /* Allow containers to appear in a row */
+}
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+   <div class="container">
+     <a class="navbar-brand" href="index.html">Travel Together<span></span></a>
+     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+       <span class="oi oi-menu"></span> Menu
+   </button>
+
+   <div class="collapse navbar-collapse" id="ftco-nav">
+       <ul class="navbar-nav ml-auto">
+         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+         <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+         <li class="nav-item active"><a href="destination.html" class="nav-link">Destination</a></li>
+         <li class="nav-item"><a href="hotel.html" class="nav-link">Hotel</a></li>
+         <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+         <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+     </ul>
+ </div>
+</div>
+</nav>
+<!-- END nav -->
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('images/bg_1.jpg');">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate pb-5 text-center">
+         <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="fa fa-chevron-right"></i></a></span> <span>Tour List <i class="fa fa-chevron-right"></i></span></p>
+         <h1 class="mb-0 bread">Tours List</h1>
+     </div>
+ </div>
+</div>
+</section>
+<!--
+<section class="ftco-section ftco-no-pb">
+   <div class="container">
+      <div class="row">
+       <div class="col-md-12">
+          <div class="search-wrap-1 ftco-animate">
+             <form action="#" class="search-property-1">
+                <div class="row no-gutters">
+                   <div class="col-lg d-flex">
+                      <div class="form-group p-4 border-0">
+                         <label for="#">Destination</label>
+                         <div class="form-field">
+                           <div class="icon"><span class="fa fa-search"></span></div>
+                           <input type="text" class="form-control" placeholder="Search place">
+                       </div>
+                   </div>
+               </div>
+               <div class="col-lg d-flex">
+                  <div class="form-group p-4">
+                     <label for="#">Check-in date</label>
+                     <div class="form-field">
+                       <div class="icon"><span class="fa fa-calendar"></span></div>
+                       <input type="text" class="form-control checkin_date" placeholder="Check In Date">
+                   </div>
+               </div>
+           </div>
+           <div class="col-lg d-flex">
+              <div class="form-group p-4">
+                 <label for="#">Check-out date</label>
+                 <div class="form-field">
+                   <div class="icon"><span class="fa fa-calendar"></span></div>
+                   <input type="text" class="form-control checkout_date" placeholder="Check Out Date">
+               </div>
+           </div>
+       </div>
+       <div class="col-lg d-flex">
+        <div class="form-group d-flex w-100 border-0">
+           <div class="form-field w-100 align-items-center d-flex">
+              <input type="submit" value="Search" class="align-self-stretch form-control btn btn-primary">
+          </div>
+      </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+-->
+<button id="menuBtn">Toggle Menu</button>
+<div id="sidebar" class="sidebar">
+      <h2>Filters</h2>
+  
+      <div class="filter-container">
+          <input type="text" id="search" placeholder="Search here">
+      </div>
+  
+      <div class="filter-container">
+          <input type="number" id="minPrice" placeholder="Min Price">
+          <input type="number" id="maxPrice" placeholder="Max Price">
+      </div>
+  
+      <div class="filter-container">
+          <select id="category">
+              <option value="" selected disabled>Filter by category</option>
+              <option value="adventure">Adventure</option>
+              <option value="nature">Nature</option>
+              <option value="culture">Culture</option>
+          </select>
+      </div>
+  
+      <div class="filter-container">
+          <input type="submit" id="filterBtn" value="Apply Filters" onclick="applyFilters()">
+      </div>
+  </div>
+  
+<section class="ftco-section">
+<div class="box">
+   <div class="container">
+
+    
+  
+
+    <div class="row" id="tourPackages">
+       <div class="col-md-4 ftco-animate">
+          <div class="project-wrap">
+            <div class="destination">
+            <a href="dubai.html" class="img" style="background-image: url(images/dubai.jpeg);">
+              <span class="price"><button a href="dubai.html"></button>Explore</span>
+          </a>
+          <div class="text p-4">
+            <span class="days">6 Days Tour</span>
+              <h3><a href="dubai.html">Dubai</a></h3>
+              <p class="location"><span class="fa fa-map-marker"></span> Burj Al Arab, Dubai</p>
+              <ul>
+                  <li><span class="flaticon-shower"></span>2</li>
+                  <li><span class="flaticon-king-size"></span>3</li>
+                  <li><span class="flaticon-cityscape"></span>In City</li>
+              </ul>
+          </div>
+       </div>
+   </div>
+   </div>
+   <div class="col-md-4 ftco-animate">
+      <div class="project-wrap">
+        <div class="destination">
+          <a href="#" class="img" style="background-image: url(images/veitnam.jpeg);">
+            <span class="price">$10,500/person</span>   
+          </a>
+          <div class="text p-4">
+              <span class="days">7 Days Tour</span>
+              <h3><a href="#">Hạ Long Bay, Vietnam</a></h3>
+              <p class="location"><span class="fa fa-map-marker"></span> Hạ Long Bay, Vietnam</p>
+              <ul>
+                  <li><span class="flaticon-shower"></span>2</li>
+                  <li><span class="flaticon-king-size"></span>3</li>
+                  <li><span class="flaticon-beach"></span>Near Beach</li>
+              </ul>
+          </div>
+      </div>
+      
+   </div>
+</div>
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <a href="#" class="img" style="background-image: url(images/greece.jpeg);">
+      <span class="price">$12000/person</span>
+  </a>
+  <div class="text p-4">
+      <span class="days">10 Days Tour</span>
+      <h3><a href="#">Santorini, Greece</a></h3>
+      <p class="location"><span class="fa fa-map-marker"></span> Santorini, Greece</p>
+      <ul>
+          <li><span class="flaticon-shower"></span>3</li>
+          <li><span class="flaticon-king-size"></span>4</li>
+          <li><span class="flaticon-beach"></span>Near Beach</li>
+      </ul>
+  </div>
+</div>
+</div>
+
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <a href="#" class="img" style="background-image: url(images/aus.webp);">
+      <span class="price">$25,100/person</span>
+  </a>
+  <div class="text p-4">
+      <span class="days">12 Days Tour</span>
+      <h3><a href="#">Sydney Opera House, Australia</a></h3>
+      <p class="location"><span class="fa fa-map-marker"></span> Sydney, Australia</p>
+      <ul>
+          <li><span class="flaticon-shower"></span>2</li>
+          <li><span class="flaticon-king-size"></span>4</li>
+          <li><span class="flaticon-beach"></span>Near Beach</li>
+      </ul>
+  </div>
+</div>
+</div>
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <a href="#" class="img" style="background-image: url(images/rome.jpeg);">
+      <span class="price">$9500/person</span>
+  </a>
+  <div class="text p-4">
+      <span class="days">7 Days Tour</span>
+      <h3><a href="#">Duomo di Milano, Italy</a></h3>
+      <p class="location"><span class="fa fa-map-marker"></span> Rome, Italy</p>
+      <ul>
+          <li><span class="flaticon-shower"></span>2</li>
+          <li><span class="flaticon-king-size"></span>3</li>
+          <li><span class="flaticon-beach"></span>Near Beach</li>
+      </ul>
+  </div>
+</div>
+</div>
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <a href="#" class="img" style="background-image: url(images/munnar2.jpeg);">
+      <span class="price">$9500/person</span>
+  </a>
+  <div class="text p-4">
+      <span class="days">7 Days Tour</span>
+      <h3><a href="#">Munnar, India</a></h3>
+      <p class="location"><span class="fa fa-map-marker"></span> Kerala, India</p>
+      <ul>
+          <li><span class="flaticon-shower"></span>2</li>
+          <li><span class="flaticon-king-size"></span>3</li>
+          <li><span class="flaticon-beach"></span>Near Backwaters</li>
+      </ul>
+  </div>
+</div>
+</div>
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <a href="#" class="img" style="background-image: url(images/leh.jpeg);">
+      <span class="price">$12000/person</span>
+  </a>
+  <div class="text p-4">
+      <span class="days">10 Days Tour</span>
+      <h3><a href="#">Leh Ladakh, India</a></h3>
+      <p class="location"><span class="fa fa-map-marker"></span> Leh Ladakh, India</p>
+      <ul>
+          <li><span class="flaticon-shower"></span>2</li>
+          <li><span class="flaticon-king-size"></span>3</li>
+          <li><span class="flaticon-mountains"></span>Near Himalayas</li>
+      </ul>
+  </div>
+</div>
+</div>
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <div class="destination">
+      <a href="#" class="img" style="background-image: url(images/pp.jpeg);">
+          <span class="price">$11000/person</span>
+      </a>
+      <div class="text p-4">
+          <span class="days">9 Days Tour</span>
+          <h3><a href="#">Eiffel Tower, France</a></h3>
+          <p class="location"><span class="fa fa-map-marker"></span> Paris, France</p>
+          <ul>
+              <li><span class="flaticon-shower"></span>2</li>
+              <li><span class="flaticon-king-size"></span>3</li>
+              <li><span class="flaticon-mountains"></span>Near Landmarks</li>
+          </ul>
+      </div>
+  </div>
+  
+</div>
+</div>
+<div class="col-md-4 ftco-animate">
+  <div class="project-wrap">
+    <a href="#" class="img" style="background-image: url(images/taj.webp);">
+      <span class="price">$8500/person</span>
+  </a>
+  <div class="text p-4">
+      <span class="days">6 Days Tour</span>
+      <h3><a href="#">Taj Mahal, India</a></h3>
+      <p class="location"><span class="fa fa-map-marker"></span> Agra, India</p>
+      <ul>
+          <li><span class="flaticon-shower"></span>1</li>
+          <li><span class="flaticon-king-size"></span>2</li>
+          <li><span class="flaticon-mountains"></span>Historic Landmark</li>
+      </ul>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+<!-
+
+<section class="ftco-intro ftco-section ftco-no-pt">
+ <div class="container">
+    <div class="row justify-content-center">
+       <div class="col-md-12 text-center">
+          <div class="img"  style="background-image: url(images/bg_2.jpg);">
+             <div class="overlay"></div>
+             <h2>We Are Pacific A Travel Agency</h2>
+             <p>We can manage your dream building A small river named Duden flows by their place</p>
+             <p class="mb-0"><a href="#" class="btn btn-primary px-4 py-3">Ask For A Quote</a></p>
+         </div>
+     </div>
+ </div>
+</div>
+</section>
+
+<footer class="ftco-footer bg-bottom ftco-no-pt" style="background-image: url(images/bg_3.jpg);">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-md pt-5">
+        <div class="ftco-footer-widget pt-md-5 mb-4">
+          <h2 class="ftco-heading-2">About</h2>
+          <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+          <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+            <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+            <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+            <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+        </ul>
+    </div>
+</div>
+<div class="col-md pt-5 border-left">
+    <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+      <h2 class="ftco-heading-2">Infromation</h2>
+      <ul class="list-unstyled">
+        <li><a href="#" class="py-2 d-block">Online Enquiry</a></li>
+        <li><a href="#" class="py-2 d-block">General Enquiries</a></li>
+        <li><a href="#" class="py-2 d-block">Booking Conditions</a></li>
+        <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+        <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+        <li><a href="#" class="py-2 d-block">Call Us</a></li>
+    </ul>
+</div>
+</div>
+<div class="col-md pt-5 border-left">
+   <div class="ftco-footer-widget pt-md-5 mb-4">
+      <h2 class="ftco-heading-2">Experience</h2>
+      <ul class="list-unstyled">
+        <li><a href="#" class="py-2 d-block">Adventure</a></li>
+        <li><a href="#" class="py-2 d-block">Hotel and Restaurant</a></li>
+        <li><a href="#" class="py-2 d-block">Beach</a></li>
+        <li><a href="#" class="py-2 d-block">Nature</a></li>
+        <li><a href="#" class="py-2 d-block">Camping</a></li>
+        <li><a href="#" class="py-2 d-block">Party</a></li>
+    </ul>
+</div>
+</div>
+<div class="col-md pt-5 border-left">
+    <div class="ftco-footer-widget pt-md-5 mb-4">
+       <h2 class="ftco-heading-2">Have a Questions?</h2>
+       <div class="block-23 mb-3">
+         <ul>
+           <li><span class="icon fa fa-map-marker"></span><span class="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
+           <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+2 392 3929 210</span></a></li>
+           <li><a href="#"><span class="icon fa fa-paper-plane"></span><span class="text">info@yourdomain.com</span></a></li>
+       </ul>
+   </div>
+</div>
+</div>
+</div>
+<div class="row">
+  <div class="col-md-12 text-center">
+
+    <p> Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+      Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+      <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+  </div>
+</div>
+</div>
+</footer>
+
+
+
+
+<!-- loader -->
+<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Tour package data
+    var tourPackages = [
+        { name: "Dubai", type: "adventure", price: 500, image: "images/destination-1.jpg" },
+        { name: "Hạ Long Bay, Vietnam", type: "beach", price: 10500, image: "images/destination-2.jpg" },
+        { name: "Santorini, Greece", type: "beach", price: 12000, image: "images/destination-3.jpg" },
+        { name: "Sydney Opera House, Australia", type: "city", price: 25100, image: "images/destination-4.jpg" },
+        { name: "Duomo di Milano, Italy", type: "city", price: 9500, image: "images/destination-5.jpg" },
+        { name: "Munnar, India", type: "nature", price: 9500, image: "images/destination-6.jpg" },
+        { name: "Leh Ladakh, India", type: "nature", price: 12000, image: "images/destination-7.jpg" },
+        { name: "Eiffel Tower, France", type: "city", price: 11000, image: "images/destination-8.jpg" },
+        { name: "Taj Mahal, India", type: "historical", price: 8500, image: "images/destination-9.jpg" }
+        // Add more tour package data here...
+    ];
+
+    // Function to display tour packages
+    function displayTourPackages(packages) {
+        var container = document.getElementById("tourPackages");
+        container.innerHTML = "";
+
+        packages.forEach(function(package) {
+            var tourDiv = document.createElement("div");
+            tourDiv.className = "col-md-4 ftco-animate";
+            tourDiv.innerHTML = `
+            <div class="project-wrap">
+                    <a href="#" class="img" style="background-image: url(${package.image});">
+                        <span class="price">$${package.price}/person</span>
+                    </a>
+                    <div class="text p-4">
+                        <span class="days">10 Days Tour</span>
+                        <h3><a href="#">${package.name}</a></h3>
+                        <p class="location"><span class="fa fa-map-marker"></span> ${package.name}</p>
+                        <ul>
+                            <li><span class="flaticon-shower"></span>3</li>
+                            <li><span class="flaticon-king-size"></span>4</li>
+                            <li><span class="flaticon-beach"></span>Near Beach</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            container.appendChild(tourDiv);
+        });
+    }
+
+    // Initial display of tour packages
+    displayTourPackages(tourPackages);
+
+    // Function to apply filters
+    function applyFilters() {
+        var search = document.getElementById("search").value.toLowerCase();
+        var minPrice = parseFloat(document.getElementById("minPrice").value) || 0;
+        var maxPrice = parseFloat(document.getElementById("maxPrice").value) || Infinity;
+        var category = document.getElementById("category").value;
+
+        var filteredPackages = tourPackages.filter(function(package) {
+            return package.name.toLowerCase().includes(search)
+                && package.price >= minPrice
+                && package.price <= maxPrice
+                && (category === "" || package.type === category);
+        });
+
+        // Sort by price
+        filteredPackages.sort(function(a, b) {
+            return a.price - b.price;
+        });
+
+        displayTourPackages(filteredPackages);
+    }
+
+    // Apply filters and sorting when the filter button is clicked
+    document.getElementById("filterBtn").addEventListener("click", applyFilters);
+});
+
+
+</script>
+
+</script>
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery-migrate-3.0.1.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.easing.1.3.js"></script>
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/jquery.stellar.min.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/jquery.magnific-popup.min.js"></script>
+<script src="js/jquery.animateNumber.min.js"></script>
+<script src="js/bootstrap-datepicker.js"></script>
+<script src="js/scrollax.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+<script src="js/google-map.js"></script>
+<script src="js/main.js"></script>
+<script src="price.js"></script>
+
+</body>
+</html>
