@@ -1,25 +1,27 @@
-
 <?php
+require_once "session.php";
 require_once "configuration.php";
-    if(isset($_POST["submit"])){
-        $username = mysqli_real_escape_string($conn,$_POST['user']);
-        $password = mysqli_real_escape_string($conn,$_POST['pass']);
 
-        $sql = "select * from users where username = '$username'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_array($result, MYSQLI_ASSOC);
-        if($row){
-            if(password_verify($password, $row["password"])){
-                header("Location:welcome.php");
-            }
-        }else{
-            echo '<script>
-            alert("Invalid username or password");
-            window.location.href = "login.php";
-            </script>';
-        }
+$error = "";
+
+if(isset($_POST["submit"])){
+    $username = $_POST['user'];
+    $password = $_POST['pass'];
+
+    $stmt = $conn->prepare("select username, password from users where username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+
+    if($row && password_verify($password, $row["password"])){
+        // New session id on login, so an id planted beforehand is useless
+        session_regenerate_id(true);
+        $_SESSION["username"] = $row["username"];
+        header("Location: welcome.php");
+        exit;
     }
-
+    $error = "Invalid username or password";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,6 +29,7 @@ require_once "configuration.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <style>.error { color: #b00020; text-align: center; margin-top: 15px; }</style>
     <title>Login Page</title>
 </head>
 <body>
@@ -37,6 +40,9 @@ require_once "configuration.php";
         <form action="login.php" method="post">
         
             <h2>Login</h2>
+            <?php if($error !== ""): ?>
+            <p class="error" role="alert"><?php echo htmlspecialchars($error); ?></p>
+            <?php endif; ?>
             <div class="input-box">
                 <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
                 <input type="text" id="user" name="user" required>
