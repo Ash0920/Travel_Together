@@ -1,7 +1,5 @@
 <?php
 require_once "configuration.php";
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
 if(isset($_POST['submit'])){
     $username = $_POST['user'];
@@ -10,22 +8,20 @@ if(isset($_POST['submit'])){
     $cpassword = $_POST['cpass'];
     
 
-    $sql = "select * from users where username='$username'";
-    $result = mysqli_query($conn,$sql);
-    $count_user=mysqli_num_rows($result);
+    $stmt = $conn->prepare("select 1 from users where username = ? or email = ? limit 1");
+    $stmt->bind_param("ss", $username, $email);
+    $stmt->execute();
+    $user_exists = $stmt->get_result()->num_rows > 0;
 
-    $sql = "select * from users where username='$email'";
-    $result = mysqli_query($conn,$sql);
-    $count_email=mysqli_num_rows($result);
-	
-    if($count_user==0 || $count_email==0)
+    if(!$user_exists)
     {
-        if($password==$cpassword){
+        if($password===$cpassword){
             $hash =password_hash($password,PASSWORD_DEFAULT);
-            $sql = "insert into users(username , email , password) values ('$username','$email','$hash')";
-            $result = mysqli_query($conn,$sql);
-            header("Location:login.php");
-
+            $stmt = $conn->prepare("insert into users(username, email, password) values (?, ?, ?)");
+            $stmt->bind_param("sss", $username, $email, $hash);
+            $stmt->execute();
+            header("Location: login.php");
+            exit;
         }
         else{
             echo '<script>
