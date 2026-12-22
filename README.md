@@ -93,3 +93,5 @@ sudo mysql trip -e "SELECT * FROM booking; SELECT * FROM messages; SELECT id, us
 - The admin area (`admin/`) does not work yet. Its pages are missing.
 - The **Logout** link on `welcome.php` leads to a page that does not exist.
 - A contact message or sign-up that contains an apostrophe (`'`) fails with an error, because `contact.php` and `abc.php` put the text straight into the SQL. This is also a security hole, so do not put the site online until it is fixed.
+- Signing up with a username or email that is already registered fails with a server error instead of a message.
+- The nine tour package pages (`Bali.html`, `paris.html` and so on) show without styling. They load it from `script.viserlab.com`, which has removed those files.
