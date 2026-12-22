@@ -59,6 +59,22 @@ The site connects as `root` with no password, which is XAMPP's default, so there
 
 PHP's built-in server is for local use only, not for a public site.
 
+## Create an admin account
+
+The admin area at `admin/` lists bookings and enquiries. No admin account exists until you create one. From the repository folder, run this with the same database settings the site uses:
+
+```sh
+DB_USERNAME=travel DB_PASSWORD='choose-a-password' php admin/create-admin.php yourname
+```
+
+With XAMPP on Windows, no settings are needed:
+
+```sh
+C:\xampp\php\php.exe admin/create-admin.php yourname
+```
+
+It asks for a password. Running it again for the same name resets the password.
+
 ## Database settings
 
 `configuration.php` reads these environment variables and falls back to the defaults. The database name is always `trip`.
@@ -77,6 +93,7 @@ PHP's built-in server is for local use only, not for a public site.
 | `login.php` | Log in with that account. You are sent to `welcome.php`. | |
 | `b1.php` | Book a tour. A thank-you message appears. | `booking` |
 | `contact.php` | Send a message. A confirmation appears. | `messages` |
+| `admin/` | Sign in as the admin. The booking and message above are listed. | |
 
 To see the saved rows, open the `trip` database in phpMyAdmin, or run:
 
@@ -90,7 +107,6 @@ sudo mysql trip -e "SELECT * FROM booking; SELECT * FROM messages; SELECT id, us
 
 ## Known problems
 
-- The admin area (`admin/`) does not work yet. Its pages are missing.
 - The **Logout** link on `welcome.php` leads to a page that does not exist.
 - A contact message or sign-up that contains an apostrophe (`'`) fails with an error, because `contact.php` and `abc.php` put the text straight into the SQL. This is also a security hole, so do not put the site online until it is fixed.
 - Signing up with a username or email that is already registered fails with a server error instead of a message.

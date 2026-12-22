@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS messages (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Admin accounts. Read by admin/index.php, which does not work yet.
+-- Admin accounts. Written by admin/create-admin.php, read by admin/index.php.
 -- No account is created here.
 CREATE TABLE IF NOT EXISTS admin (
     id       INT UNSIGNED NOT NULL AUTO_INCREMENT,             -- GUESS: no query uses it
