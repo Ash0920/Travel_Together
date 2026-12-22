@@ -1,8 +1,6 @@
 <?php
 // Connect to the MySQL database
 require_once "configuration.php";
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
 // Process form submission
 if(isset($_POST['submit'])) {
@@ -12,12 +10,16 @@ if(isset($_POST['submit'])) {
     $message = $_POST["message"];
 
     // Insert data into the database
-    $sql = "INSERT INTO messages (name, email, subject, message) VALUES ('$name', '$email', '$subject', '$message')";
-    if ($conn->query($sql) === TRUE) {
-      echo "<script>alert('Message is sent successfully.');</script>";
-  } else {
-      echo "Error: " . $sql . "<br>" . $conn->error;
-  }
+    try {
+        $stmt = $conn->prepare("INSERT INTO messages (name, email, subject, message) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $name, $email, $subject, $message);
+        $stmt->execute();
+        echo "<script>alert('Message is sent successfully.');</script>";
+    } catch (mysqli_sql_exception $e) {
+        // Keep database details in the server log, not on the page
+        error_log($e->getMessage());
+        echo "<script>alert('Sorry, your message could not be sent. Please try again later.');</script>";
+    }
 }
 
 
