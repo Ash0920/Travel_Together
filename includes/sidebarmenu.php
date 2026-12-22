@@ -1,43 +1,17 @@
-<div class="container">
-        <nav>
-          <ul>
-            <li><a href="admin.php" class="logo">
-              <img src="/logo.jpg" alt="">
-              <span class="nav-item">DashBoard</span>
-            </a></li>
-            <li><a href="#">
-              <i class="fas fa-home"></i>
-              <span class="nav-item">Home</span>
-            </a></li>
-            <li><a href="manage-profiles.php">
-              <i class="fas fa-user"></i>
-              <span class="nav-item">Manage Profiles</span>
-            </a></li>
-            <li class="parent">
-              <a href="#">
-                  <i class="fas fa-wallet"></i>
-                  <span class="nav-item">Tour Packages</span>
-              </a>
-              <ul class="submenu">
-                  <li id="create"><a href="php/create_package.php">Create</a></li>
-                  <li id="manage1"><a href="manage_package.php">Manage</a></li>
-              </ul>
-          </li>
-          
-          <li><a href="manage-booking.php">
-              <i class="fas fa-chart-bar"></i>
-              <span class="nav-item">Manage Bookings</span>
-            </a></li>
-            <li><a href="manage-enquires.php">
-              <i class="fas fa-tasks"></i>
-              <span class="nav-item">Enquiries</span>
-            </a></li>
-            
-          
-            
-            <li><a href="" class="logout">
-              <i class="fas fa-sign-out-alt"></i>
-              <span class="nav-item">Log out</span>
-            </a></li>
-          </ul>
-        </nav>
+<?php
+// Each link is highlighted on the pages listed beside it.
+$menu = [
+    ['admin.php', 'fa-dashboard', 'Dashboard', ['admin.php']],
+    ['manage-booking.php', 'fa-suitcase', 'Bookings', ['manage-booking.php', 'view-booking.php']],
+    ['manage-enquires.php', 'fa-envelope', 'Enquiries', ['manage-enquires.php', 'view-enquiry.php']],
+];
+$currentPage = basename($_SERVER['SCRIPT_NAME']);
+?>
+<nav class="list-group" aria-label="Admin">
+    <?php foreach ($menu as [$href, $icon, $label, $activeOn]): ?>
+        <?php $active = in_array($currentPage, $activeOn, true); ?>
+        <a href="<?= $href ?>" class="list-group-item list-group-item-action<?= $active ? ' active' : '' ?>">
+            <span class="fa <?= $icon ?> mr-2" aria-hidden="true"></span><?= $label ?>
+        </a>
+    <?php endforeach; ?>
+</nav>
