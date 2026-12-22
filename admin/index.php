@@ -1,82 +1,64 @@
 <?php
-session_start();
-include('configuration.php');
-if(isset($_POST['login']))
-{
-$uname=$_POST['username'];
-$password=md5($_POST['password']);
-$sql ="SELECT UserName,Password FROM admin WHERE UserName=:uname and Password=:password";
-$query= $dbh -> prepare($sql);
-$query-> bindParam(':uname', $uname, PDO::PARAM_STR);
-$query-> bindParam(':password', $password, PDO::PARAM_STR);
-$query-> execute();
-$results=$query->fetchAll(PDO::FETCH_OBJ);
-if($query->rowCount() > 0)
-{
-$_SESSION['alogin']=$_POST['username'];
-echo "<script type='text/javascript'> document.location = 'admin.php'; </script>";
-} else{
-	
-	echo "<script>alert('Invalid Details');</script>";
+require_once __DIR__ . '/session.php';
 
+if (!empty($_SESSION['alogin'])) {
+    header('Location: admin.php');
+    exit;
 }
 
-}
+$error = '';
+if (isset($_POST['login'])) {
+    require_once __DIR__ . '/configuration.php';
 
+    $username = is_string($_POST['username'] ?? null) ? $_POST['username'] : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+
+    $stmt = $conn->prepare('SELECT UserName, Password FROM admin WHERE UserName = ?');
+    $stmt->bind_param('s', $username);
+    $stmt->execute();
+    $admin = $stmt->get_result()->fetch_assoc();
+
+    if ($admin && password_verify($password, $admin['Password'])) {
+        // A new session id stops a session id planted before sign-in from being reused.
+        session_regenerate_id(true);
+        $_SESSION['alogin'] = $admin['UserName'];
+        header('Location: admin.php');
+        exit;
+    }
+
+    $error = 'Invalid username or password.';
+}
 ?>
-
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>TMS | Admin Sign in</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-<!-- Bootstrap Core CSS -->
-<link href="css/bootstrap.min.css" rel='stylesheet' type='text/css' />
-<!-- Custom CSS -->
-<link href="css/style.css" rel='stylesheet' type='text/css' />
-<link rel="stylesheet" href="css/morris.css" type="text/css"/>
-<!-- Graph CSS -->
-<link href="css/font-awesome.css" rel="stylesheet">
-<link rel="stylesheet" href="css/jquery-ui.css"> 
-<!-- jQuery -->
-<script src="js/jquery-2.1.4.min.js"></script>
-<!-- //jQuery -->
-<link href='//fonts.googleapis.com/css?family=Roboto:700,500,300,100italic,100,400' rel='stylesheet' type='text/css'/>
-<link href='//fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-<!-- lined-icons -->
-<link rel="stylesheet" href="css/icon-font.min.css" type='text/css' />
-<!-- //lined-icons -->
-</head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelTogether | Admin Sign In</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
 <body>
-	<div class="main-wthree">
-	<div class="container">
-	<div class="sin-w3-agile">
-		<h2>Sign In</h2>
-		<form  method="post">
-			<div class="username">
-				<span class="username">Username:</span>
-				<input type="text" name="username" class="name" placeholder="" required="">
-				<div class="clearfix"></div>
-			</div>
-			<div class="password-agileits">
-				<span class="username">Password:</span>
-				<input type="password" name="password" class="password" placeholder="" required="">
-				<div class="clearfix"></div>
-			</div>
-			
-			<div class="login-w3">
-					<input type="submit" class="login" name="login" value="Sign In">
-			</div>
-			<div class="clearfix"></div>
-		</form>
-				<div class="back">
-					<a href="../index.php">Back to home</a>
-				</div>
-				
-	</div>
-	</div>
-	</div>
+    <div class="signup-box">
+        <form action="index.php" method="post">
+            <h2>Admin Sign In</h2>
+            <?php if ($error): ?>
+                <p class="sign-in-error" role="alert"><?= e($error) ?></p>
+            <?php endif; ?>
+            <div class="input-box">
+                <input type="text" id="username" name="username" autocomplete="username" required>
+                <label for="username">Username</label>
+            </div>
+            <div class="input-box">
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+                <label for="password">Password</label>
+            </div>
+            <button type="submit" name="login">Sign In</button>
+            <div class="register-link">
+                <p><a href="../index.php">Back to home</a></p>
+            </div>
+        </form>
+    </div>
 </body>
 </html>

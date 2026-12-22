@@ -1,0 +1,54 @@
+/* Admin pages only. The site's own stylesheets provide the rest. */
+.admin-header {
+    background: #232323;
+    color: #fff;
+    padding: 15px 0;
+}
+.admin-brand,
+.admin-brand:hover {
+    color: #fff;
+    font-family: "Arizonia", cursive;
+    font-size: 30px;
+}
+.admin-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+.admin-subtitle {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 20px 0 15px;
+}
+.admin-count {
+    display: block;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+.admin-count strong {
+    font-size: 32px;
+    margin-right: 5px;
+}
+.admin-details {
+    color: #232323;
+}
+.admin-details dt {
+    font-weight: 600;
+}
+.admin-details dd {
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+.admin-message {
+    white-space: pre-wrap;
+}
+.sign-in-error {
+    margin-top: 15px;
+    color: #c0392b;
+    text-align: center;
+}
+.list-group-item.active {
+    background: #f15d30;
+    border-color: #f15d30;
+}
