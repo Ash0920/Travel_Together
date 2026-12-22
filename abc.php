@@ -19,9 +19,20 @@ if(isset($_POST['submit'])){
             $hash =password_hash($password,PASSWORD_DEFAULT);
             $stmt = $conn->prepare("insert into users(username, email, password) values (?, ?, ?)");
             $stmt->bind_param("sss", $username, $email, $hash);
-            $stmt->execute();
-            header("Location: login.php");
-            exit;
+            try {
+                $stmt->execute();
+                header("Location: login.php");
+                exit;
+            } catch (mysqli_sql_exception $e) {
+                // 1062: another sign-up took the username or email after the check above
+                if($e->getCode() !== 1062){
+                    throw $e;
+                }
+                echo '<script>
+                alert("User already exists");
+                window.location.href = "abc.php";
+                </script>';
+            }
         }
         else{
             echo '<script>
