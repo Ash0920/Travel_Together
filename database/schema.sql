@@ -21,9 +21,8 @@ CREATE TABLE IF NOT EXISTS users (
     password   VARCHAR(255) NOT NULL,                          -- password_hash() output
     created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP, -- GUESS: no query uses it
     PRIMARY KEY (id),
-    -- Not UNIQUE yet: the duplicate check in abc.php lets repeated usernames
-    -- through, and a UNIQUE key would turn that into a server error.
-    KEY idx_users_username (username)
+    UNIQUE KEY uq_users_username (username),                   -- GUESS: one account per username
+    UNIQUE KEY uq_users_email (email)                          -- GUESS: one account per email
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tour bookings. Written by b1.php.
